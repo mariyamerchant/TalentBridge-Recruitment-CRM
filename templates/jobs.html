@@ -1,0 +1,181 @@
+
+{% extends "base.html" %}
+
+{% block heading %}Jobs Management{% endblock %}
+
+{% block content %}
+
+<div class="tb-jobs">
+
+    <section class="jobs-hero">
+        <div class="jobs-hero-content">
+            <span class="jobs-eyebrow"><span></span> RECRUITMENT OPPORTUNITIES</span>
+            <h2>Build your team.<br><em>Shape the future.</em></h2>
+            <p>Discover possibilities, create opportunities and find the people who move your organisation forward.</p>
+
+            <a href="/jobs/new" class="jobs-primary-btn">
+                <span>＋</span> Create a Job Opening <span class="jobs-btn-arrow">↗</span>
+            </a>
+        </div>
+
+        <div class="jobs-hero-art" aria-hidden="true">
+            <div class="jobs-orbit orbit-a"></div>
+            <div class="jobs-orbit orbit-b"></div>
+            <div class="jobs-orbit orbit-c"></div>
+            <div class="jobs-art-glow"></div>
+            <div class="jobs-art-center">▤</div>
+            <div class="jobs-floating-card floating-job-one">
+                <span class="floating-job-icon">✦</span>
+                <span><strong>Find talent</strong><small>Discover potential</small></span>
+            </div>
+            <div class="jobs-floating-card floating-job-two">
+                <span class="floating-job-icon pink">↗</span>
+                <span><strong>Grow together</strong><small>Build great teams</small></span>
+            </div>
+            <span class="jobs-art-sparkle sparkle-a">✦</span>
+            <span class="jobs-art-sparkle sparkle-b">✧</span>
+        </div>
+    </section>
+
+    <section class="jobs-overview-section">
+        <div class="jobs-section-heading">
+            <div>
+                <span class="jobs-section-label">AT A GLANCE</span>
+                <h3>Your hiring workspace</h3>
+            </div>
+            <span class="jobs-heading-star">✧</span>
+        </div>
+
+        <div class="jobs-stat-card">
+            <div class="jobs-stat-icon">▤</div>
+            <div class="jobs-stat-content">
+                <span>TOTAL JOB POSITIONS</span>
+                <strong>{{ jobs|length }}</strong>
+                <small>Opportunities in your job board</small>
+            </div>
+            <div class="jobs-stat-decoration">✦</div>
+        </div>
+    </section>
+
+    <section class="jobs-directory">
+        <div class="jobs-directory-header">
+            <div>
+                <span class="jobs-section-label">OPPORTUNITIES & OPENINGS</span>
+                <h3>All job positions</h3>
+                <p>Manage your recruitment requirements in one place.</p>
+            </div>
+            <span class="jobs-count"><span></span>{{ jobs|length }} positions</span>
+        </div>
+
+        {% if jobs %}
+
+        <div class="jobs-table-wrap">
+            <table class="jobs-premium-table">
+                <thead>
+                    <tr>
+                        <th>POSITION</th>
+                        <th>SKILLS & EXPERTISE</th>
+                        <th>LOCATION</th>
+                        <th>EXPERIENCE</th>
+                        <th>STATUS</th>
+                        <th>ACTIONS</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for job in jobs %}
+                    <tr>
+                        <td>
+                            <div class="jobs-position">
+                                <div class="jobs-position-icon">✦</div>
+                                <div class="jobs-position-info">
+                                    <strong>{{ job.title }}</strong>
+                                    <span>{{ job.description or 'No description provided' }}</span>
+                                </div>
+                            </div>
+                        </td>
+
+                        <td>
+                            <span class="jobs-skill-text">
+                                {{ job.required_skills or 'Not specified' }}
+                            </span>
+                        </td>
+
+                        <td>
+                            <span class="jobs-location">
+                                <span>⌖</span>{{ job.location or 'Not specified' }}
+                            </span>
+                        </td>
+
+                        <td>
+                            <span class="jobs-experience">
+                                {{ job.required_experience }} years
+                            </span>
+                        </td>
+
+                        <td>
+                            {% if job.status == 'Open' %}
+                            <span class="jobs-status jobs-open">
+                                <span></span> Open
+                            </span>
+                            {% else %}
+                            <span class="jobs-status jobs-closed">
+                                <span></span> Closed
+                            </span>
+                            {% endif %}
+                        </td>
+
+                        <td>
+                            <div class="jobs-actions">
+                                <a href="{{ url_for('edit_job', job_id=job.id) }}"
+                                   class="jobs-edit-btn" title="Edit job">
+                                    ✎ <span>Edit</span>
+                                </a>
+
+                                <form method="post"
+                                      action="{{ url_for('toggle_job', job_id=job.id) }}">
+
+                                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                                    
+                                    <button type="submit"
+                                            class="jobs-toggle-btn {% if job.status == 'Open' %}toggle-close{% else %}toggle-reopen{% endif %}">
+                                        {% if job.status == 'Open' %}
+                                            Close
+                                        {% else %}
+                                            Reopen
+                                        {% endif %}
+                                    </button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        {% else %}
+
+        <div class="jobs-empty-state">
+            <div class="jobs-empty-art">
+                <div class="jobs-empty-orbit"></div>
+                <div class="jobs-empty-icon">▤</div>
+                <span>✦</span>
+            </div>
+
+            <span class="jobs-section-label">A WORLD OF POSSIBILITIES</span>
+            <h3>Your next opportunity starts here.</h3>
+            <p>There are no job openings yet. Create your first position and start building your dream team.</p>
+            <a href="/jobs/new" class="jobs-primary-btn">＋ Add Your First Job</a>
+        </div>
+
+        {% endif %}
+    </section>
+
+    <div class="jobs-bottom-note">
+        <span>✦</span> Every great hire begins with the right opportunity.
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,194 @@
+/* Responsive layout for TalentBridge */
+
+/* Keep page from overflowing horizontally */
+html,
+body {
+    max-width: 100%;
+    overflow-x: hidden;
+}
+
+/* Tablet */
+@media (max-width: 850px) {
+    .layout {
+        display: flex;
+    }
+
+    .sidebar {
+        width: 220px;
+        min-width: 220px;
+    }
+
+    .main {
+        min-width: 0;
+    }
+
+    .topbar {
+        gap: 16px;
+        flex-wrap: wrap;
+    }
+
+    .content {
+        padding: 24px;
+    }
+}
+
+/* Mobile */
+@media (max-width: 700px) {
+    .layout {
+        display: block;
+    }
+
+    .sidebar {
+        position: static;
+        width: 100%;
+        min-width: 0;
+        height: auto;
+        padding: 14px 16px;
+    }
+
+    .brand-link {
+        margin-bottom: 12px;
+    }
+
+    .sidebar-label,
+    .sidebar-bottom {
+        display: none;
+    }
+
+    .sidebar-nav {
+        display: flex;
+        gap: 8px;
+        overflow-x: auto;
+        padding-bottom: 4px;
+    }
+
+    .nav-link {
+        flex: 0 0 auto;
+        white-space: nowrap;
+    }
+
+    .main {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .topbar {
+        padding: 18px 16px;
+        align-items: flex-start;
+    }
+
+    .header-title h1 {
+        font-size: 24px;
+    }
+
+    .profile-info,
+    .profile-chevron {
+        display: none;
+    }
+
+    .content {
+        padding: 16px;
+    }
+
+    .footer {
+        padding: 16px;
+        text-align: center;
+    }
+}
+
+/* Small mobile */
+@media (max-width: 390px) {
+    .topbar {
+        flex-direction: column;
+    }
+
+    .header-title h1 {
+        font-size: 21px;
+    }
+
+    .content {
+        padding: 12px;
+    }
+}
+
+/* TALENTBRIDGE — RESPONSIVE GLOBAL ENHANCEMENTS */
+
+@media (max-width: 950px) {
+    .tb-workspace-status {
+        display: none;
+    }
+
+    .tb-topbar-right {
+        gap: 10px;
+    }
+
+    .tb-footer-right {
+        display: none;
+    }
+}
+
+@media (max-width: 700px) {
+    .tb-sidebar {
+        background:
+            radial-gradient(circle at 80% 0%,rgba(161,120,238,.24),transparent 45%),
+            linear-gradient(140deg,#241536,#392653);
+    }
+
+    .tb-sidebar-divider,
+    .tb-nav-separator {
+        display: none;
+    }
+
+    .tb-sidebar .nav-link {
+        border: 1px solid rgba(255,255,255,.08);
+        background: rgba(255,255,255,.035);
+    }
+
+    .tb-sidebar .nav-link.active {
+        background: linear-gradient(110deg,rgba(151,108,226,.4),rgba(115,77,178,.2));
+    }
+
+    .tb-topbar {
+        position: relative;
+        padding: 17px 16px;
+    }
+
+    .tb-topbar-right {
+        align-self: center;
+    }
+
+    .tb-profile {
+        padding: 5px;
+    }
+
+    .tb-notification {
+        margin: 12px 12px 0;
+    }
+
+    .tb-footer {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .tb-ambient {
+        opacity: .10;
+    }
+}
+
+@media (max-width: 390px) {
+    .tb-brand-sparkle {
+        display: none;
+    }
+
+    .tb-sidebar .nav-link {
+        padding: 9px 12px;
+    }
+
+    .tb-topbar-right {
+        align-self: flex-start;
+    }
+
+    .tb-notification {
+        padding: 11px;
+    }
+}

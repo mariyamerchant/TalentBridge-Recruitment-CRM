@@ -1,0 +1,68 @@
+
+{% extends "auth_base.html" %}
+
+{% block heading %}Welcome Back{% endblock %}
+
+{% block content %}
+
+<div class="login-page">
+
+    <div class="login-card">
+
+        <div class="login-brand">
+            <span class="login-logo">TB</span>
+            <p class="login-eyebrow">TALENTBRIDGE WORKSPACE</p>
+        </div>
+
+        <h1>Welcome back.</h1>
+        <p class="login-description">
+            Sign in to continue to your recruitment workspace.
+        </p>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="flash-message {{ category }}">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <form method="POST" action="{{ url_for('login') }}">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+            <label for="email">Email address</label>
+            <input
+                type="email"
+                id="email"
+                name="email"
+                placeholder="Enter your email"
+                autocomplete="username"
+                required
+            >
+
+            <label for="password">Password</label>
+            <input
+                type="password"
+                id="password"
+                name="password"
+                placeholder="Enter your password"
+                autocomplete="current-password"
+                required
+            >
+
+            <button type="submit" class="login-button">
+                Sign In →
+            </button>
+        </form>
+
+        <p class="login-footer">
+            Secure access · TalentBridge Recruitment CRM
+        </p>
+
+    </div>
+
+</div>
+
+{% endblock %}

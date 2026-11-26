@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+
+{% block heading %}Edit Application{% endblock %}
+
+{% block content %}
+
+<div class="welcome form-welcome">
+    <div>
+        <span class="section-eyebrow">APPLICATION MANAGEMENT</span>
+        <h2>Edit Application</h2>
+        <p>Update the candidate, job position, or application details.</p>
+    </div>
+    <div class="welcome-icon">✧</div>
+</div>
+
+<div class="panel form-panel candidate-form-panel">
+
+    <div class="panel-heading">
+        <div>
+            <span class="section-eyebrow">EDIT RECORD</span>
+            <h3>Application Details</h3>
+            <p>Changes will be saved to this existing application.</p>
+        </div>
+        <span class="required-note">* Required fields</span>
+    </div>
+
+    <form method="post" class="record-form">
+
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+        <div class="form-grid">
+
+            <label class="full-width">
+                <span>Candidate <b>*</b></span>
+                <select name="candidate_id" required>
+                    {% for c in candidates %}
+                    <option value="{{ c.id }}"
+                        {% if c.id == application.candidate_id %}selected{% endif %}>
+                        {{ c.full_name }} — {{ c.email }}
+                    </option>
+                    {% endfor %}
+                </select>
+            </label>
+
+            <label class="full-width">
+                <span>Job Position <b>*</b></span>
+                <select name="job_id" required>
+                    {% for j in jobs %}
+                    <option value="{{ j.id }}"
+                        {% if j.id == application.job_id %}selected{% endif %}>
+                        {{ j.title }}{% if j.location %} — {{ j.location }}{% endif %}
+                        {% if j.status == "Closed" %} (Closed){% endif %}
+                    </option>
+                    {% endfor %}
+                </select>
+            </label>
+
+            <label class="full-width">
+                <span>Applied Date <b>*</b></span>
+                <input
+                    type="date"
+                    name="applied_at"
+                    value="{{ application.applied_at }}"
+                    required
+                >
+            </label>
+
+            <label class="full-width">
+                <span>Application Notes</span>
+                <textarea
+                    name="notes"
+                    rows="4"
+                    placeholder="Add any relevant notes about this application..."
+                >{{ application.notes or "" }}</textarea>
+            </label>
+
+        </div>
+
+        <div class="form-actions">
+            <a href="/applications" class="button secondary">Cancel</a>
+
+            <button type="submit" class="button">
+                <span>Save Changes</span>
+                <span>↗</span>
+            </button>
+        </div>
+
+    </form>
+</div>
+
+{% endblock %}

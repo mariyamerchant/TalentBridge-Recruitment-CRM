@@ -1,0 +1,117 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="page-heading">
+    <div>
+        <p class="eyebrow">CANDIDATE MANAGEMENT</p>
+        <h1>Edit Candidate</h1>
+        <p class="page-subtitle">Update candidate information and profile details.</p>
+    </div>
+</div>
+
+<div class="form-card candidate-edit-card">
+    <form method="POST">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        
+        <div class="form-grid">
+            <div class="form-group">
+                <label>Full Name</label>
+                <input
+                    type="text"
+                    name="full_name"
+                    value="{{ candidate['full_name'] }}"
+                    required
+                >
+            </div>
+
+            <label class="full-width">
+                <span>LinkedIn / External Profile URL</span>
+                <input
+                    type="url"
+                    name="profile_url"
+                    value="{{ candidate['profile_url'] or '' }}"
+                    placeholder="https://www.linkedin.com/in/..."
+                >
+                <small>Optional. Use a profile URL shared by the candidate.</small>
+            </label>
+
+            <div class="form-group">
+                <label>Email Address</label>
+                <input
+                    type="email"
+                    name="email"
+                    value="{{ candidate['email'] }}"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label>Phone Number</label>
+                <input
+                    type="text"
+                    name="phone"
+                    value="{{ candidate['phone'] or '' }}"
+                >
+            </div>
+
+            <div class="form-group">
+                <label>Location</label>
+                <input
+                    type="text"
+                    name="location"
+                    value="{{ candidate['location'] or '' }}"
+                >
+            </div>
+
+            <div class="form-group">
+                <label>Experience (Years)</label>
+                <input
+                    type="number"
+                    step="0.1"
+                    min="0"
+                    name="experience_years"
+                    value="{{ candidate['experience_years'] or 0 }}"
+                >
+            </div>
+
+            <div class="form-group">
+                <label>Education</label>
+                <input
+                    type="text"
+                    name="education"
+                    value="{{ candidate['education'] or '' }}"
+                >
+            </div>
+
+            <div class="form-group form-full-width">
+                <label>Skills</label>
+                <textarea name="skills" rows="4">{{ candidate['skills'] or '' }}</textarea>
+            </div>
+
+            <div class="form-group">
+                <label>Candidate Status</label>
+                <select name="status">
+                    {% for status in ['Available', 'Not Available', 'Placed'] %}
+                    <option
+                        value="{{ status }}"
+                        {% if candidate['status'] == status %}selected{% endif %}
+                    >
+                        {{ status }}
+                    </option>
+                    {% endfor %}
+                </select>
+            </div>
+        </div>
+
+        <div class="form-actions">
+            <a
+                href="{{ url_for('candidate_profile', candidate_id=candidate['id']) }}"
+                class="btn-secondary"
+            >
+                Cancel
+            </a>
+            <button type="submit" class="btn-primary">Save Changes</button>
+        </div>
+    </form>
+</div>
+{% endblock %}

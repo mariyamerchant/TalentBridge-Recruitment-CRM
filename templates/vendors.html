@@ -1,0 +1,362 @@
+
+{% extends "base.html" %}
+
+{% block heading %}Vendor Portal{% endblock %}
+
+{% block content %}
+
+<div class="vendor-page">
+
+    <!-- HERO -->
+    <section class="vendor-hero">
+        <div class="vendor-hero-content">
+            <span class="vendor-eyebrow">
+                <span class="vendor-live-dot"></span>
+                TALENTBRIDGE / PARTNER WORKSPACE
+            </span>
+
+            <h2>
+                Better connections.<br>
+                <span>Better hires.</span>
+            </h2>
+
+            <p>
+                Your recruitment partner workspace.
+                Explore opportunities, refer exceptional talent
+                and follow every submission.
+            </p>
+
+            <div class="vendor-hero-tags">
+                <span>✦ Shared opportunities</span>
+                <span>♙ Candidate referrals</span>
+            </div>
+
+            <a href="#vendor-submit" class="vendor-hero-button">
+                Submit a candidate <span>↗</span>
+            </a>
+        </div>
+
+        <div class="vendor-hero-art">
+            <div class="vendor-art-orbit vendor-orbit-one"></div>
+            <div class="vendor-art-orbit vendor-orbit-two"></div>
+
+            <div class="vendor-art-card">
+                <div class="vendor-art-icon">♙</div>
+                <span>PARTNER NETWORK</span>
+                <strong>Talent finds<br>its place.</strong>
+                <small>CONNECT • REFER • GROW</small>
+            </div>
+
+            <span class="vendor-art-star vendor-star-one">✦</span>
+            <span class="vendor-art-star vendor-star-two">✧</span>
+            <span class="vendor-art-star vendor-star-three">✦</span>
+        </div>
+    </section>
+
+
+    <!-- OVERVIEW -->
+    <section class="vendor-stats">
+
+        <div class="vendor-stat-card vendor-stat-jobs">
+            <div class="vendor-stat-top">
+                <span>OPEN OPPORTUNITIES</span>
+                <span class="vendor-stat-icon">▤</span>
+            </div>
+            <strong>{{ open_jobs|length }}</strong>
+            <p>Jobs currently shared by HR</p>
+            <span class="vendor-stat-decoration">✦</span>
+        </div>
+
+        <div class="vendor-stat-card vendor-stat-submissions">
+            <div class="vendor-stat-top">
+                <span>TOTAL SUBMISSIONS</span>
+                <span class="vendor-stat-icon">♙</span>
+            </div>
+            <strong>{{ submissions|length }}</strong>
+            <p>Candidates referred through the portal</p>
+            <span class="vendor-stat-decoration">✧</span>
+        </div>
+
+        <div class="vendor-stat-card vendor-stat-review">
+            <div class="vendor-stat-top">
+                <span>IN HR REVIEW</span>
+                <span class="vendor-stat-icon">◷</span>
+            </div>
+            <strong>{{ review_count }}</strong>
+            <p>Submissions awaiting further review</p>
+            <span class="vendor-stat-decoration">✦</span>
+        </div>
+
+    </section>
+
+
+    <!-- OPEN OPPORTUNITIES -->
+    <section class="panel vendor-panel vendor-jobs-panel">
+        <div class="vendor-panel-heading">
+            <div>
+                <span class="vendor-section-kicker">EXPLORE OPPORTUNITIES</span>
+                <h3>Jobs shared by HR</h3>
+                <p>Find the right opening for your candidate referrals.</p>
+            </div>
+
+            <span class="vendor-count-pill">
+                <span></span>
+                {{ open_jobs|length }} OPEN JOBS
+            </span>
+        </div>
+
+        {% if open_jobs %}
+
+        <div class="vendor-job-grid">
+            {% for job in open_jobs %}
+            <article class="vendor-job-card">
+                <div class="vendor-job-card-top">
+                    <span class="vendor-job-icon">✧</span>
+                    <span class="vendor-job-open">
+                        <span></span> OPEN
+                    </span>
+                </div>
+
+                <h4>{{ job.title }}</h4>
+
+                <p class="vendor-job-location">
+                    <span>⌖</span>
+                    {{ job.location or "Location not specified" }}
+                </p>
+
+                <a href="#vendor-submit" class="vendor-job-link">
+                    Refer a candidate <span>→</span>
+                </a>
+            </article>
+            {% endfor %}
+        </div>
+
+        {% else %}
+
+        <div class="vendor-empty-jobs">
+            <div class="vendor-empty-icon">▤</div>
+            <h4>No open opportunities right now</h4>
+            <p>New job openings shared by HR will appear here.</p>
+        </div>
+
+        {% endif %}
+    </section>
+
+
+    <!-- CANDIDATE SUBMISSION -->
+    <section class="panel vendor-panel vendor-submit-panel" id="vendor-submit">
+
+        <div class="vendor-panel-heading">
+            <div>
+                <span class="vendor-section-kicker">BUILD THE TALENT PIPELINE</span>
+                <h3>Submit a candidate</h3>
+                <p>Share candidate details with HR for the selected opportunity.</p>
+            </div>
+
+            <div class="vendor-form-heading-icon">＋</div>
+        </div>
+
+        <div class="vendor-form-layout">
+
+            <div class="vendor-form-aside">
+                <div class="vendor-form-aside-icon">♙</div>
+                <h4>Every great hire starts with a referral.</h4>
+                <p>
+                    Add accurate candidate information so the HR team
+                    can review the profile and take the next step.
+                </p>
+
+                <div class="vendor-form-tip">
+                    <span>✦</span>
+                    <div>
+                        <strong>Quick tip</strong>
+                        <small>Use a professional email address and list relevant skills.</small>
+                    </div>
+                </div>
+            </div>
+
+            <form
+                method="post"
+                action="{{ url_for('vendor_submit_candidate') }}"
+                class="vendor-form"
+            >
+
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+                <div class="vendor-form-field vendor-field-full">
+                    <label for="job_id">SELECT JOB OPENING <span>*</span></label>
+                    <select id="job_id" name="job_id" required>
+                        <option value="">Choose an open position</option>
+                        {% for job in open_jobs %}
+                        <option value="{{ job.id }}">
+                            {{ job.title }} — {{ job.location or "Location not specified" }}
+                        </option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="vendor-form-field">
+                    <label for="candidate_name">CANDIDATE NAME <span>*</span></label>
+                    <input
+                        id="candidate_name"
+                        name="candidate_name"
+                        type="text"
+                        placeholder="Enter full name"
+                        required
+                    >
+                </div>
+
+                <div class="vendor-form-field">
+                    <label for="candidate_email">EMAIL ADDRESS <span>*</span></label>
+                    <input
+                        id="candidate_email"
+                        name="candidate_email"
+                        type="email"
+                        placeholder="candidate@example.com"
+                        required
+                    >
+                </div>
+
+                <div class="vendor-form-field">
+                    <label for="candidate_phone">PHONE NUMBER</label>
+                    <input
+                        id="candidate_phone"
+                        name="candidate_phone"
+                        type="tel"
+                        placeholder="Enter contact number"
+                    >
+                </div>
+
+                <div class="vendor-form-field">
+                    <label for="candidate_skills">KEY SKILLS</label>
+                    <input
+                        id="candidate_skills"
+                        name="candidate_skills"
+                        type="text"
+                        placeholder="e.g. Python, Excel, SQL"
+                    >
+                </div>
+
+                <div class="vendor-form-footer vendor-field-full">
+                    <p><span>*</span> Required fields</p>
+
+                    <button
+                        type="submit"
+                        class="vendor-submit-button"
+                        {% if not open_jobs %}disabled{% endif %}
+                    >
+                        Submit candidate <span>↗</span>
+                    </button>
+                </div>
+
+                {% if not open_jobs %}
+                <p class="vendor-no-jobs-note vendor-field-full">
+                    Candidate submission is unavailable because there are no open jobs.
+                </p>
+                {% endif %}
+
+            </form>
+        </div>
+    </section>
+
+
+    <!-- SUBMISSION TRACKER -->
+    <section class="panel vendor-panel vendor-tracker-panel">
+
+        <div class="vendor-panel-heading">
+            <div>
+                <span class="vendor-section-kicker">TRACK YOUR REFERRALS</span>
+                <h3>Submission tracker</h3>
+                <p>Follow the latest HR status of your submitted candidates.</p>
+            </div>
+
+            <span class="vendor-count-pill">
+                {{ submissions|length }} RECORDS
+            </span>
+        </div>
+
+        {% if submissions %}
+
+        <div class="vendor-table-wrap">
+            <table class="vendor-table">
+                <thead>
+                    <tr>
+                        <th>CANDIDATE</th>
+                        <th>JOB POSITION</th>
+                        <th>SUBMISSION DATE</th>
+                        <th>HR STATUS</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for submission in submissions %}
+                    <tr>
+                        <td>
+                            <div class="vendor-candidate-cell">
+                                <span class="vendor-candidate-avatar">
+                                    {{ submission.full_name[:1]|upper }}
+                                </span>
+                                <strong>{{ submission.full_name }}</strong>
+                            </div>
+                        </td>
+
+                        <td>
+                            <span class="vendor-table-job">
+                                {{ submission.job_title }}
+                            </span>
+                        </td>
+
+                        <td>
+                            <span class="vendor-table-date">
+                                ▦ {{ submission.submitted_at or "—" }}
+                            </span>
+                        </td>
+
+                        <td>
+                            {% set stage_classes = {
+                                'New': 'vendor-stage-new',
+                                'Submitted': 'vendor-stage-submitted',
+                                'Screened': 'vendor-stage-screened',
+                                'Client Review': 'vendor-stage-review',
+                                'Interview': 'vendor-stage-interview',
+                                'Selected': 'vendor-stage-selected',
+                                'Joined': 'vendor-stage-selected',
+                                'Rejected': 'vendor-stage-rejected',
+                                'On Hold': 'vendor-stage-hold',
+                                'Closed': 'vendor-stage-hold'
+                            } %}
+
+                            <span class="vendor-stage-badge {{ stage_classes.get(submission.stage, 'vendor-stage-new') }}">
+                                <span></span>
+                                {{ submission.stage }}
+                            </span>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        {% else %}
+
+        <div class="vendor-empty-submissions">
+            <div class="vendor-empty-icon">♙</div>
+            <h4>Your referral history will appear here</h4>
+            <p>Once you submit a candidate, you can track the submission and its HR status here.</p>
+            <a href="#vendor-submit" class="vendor-empty-link">
+                Submit your first candidate →
+            </a>
+        </div>
+
+        {% endif %}
+
+    </section>
+
+    <div class="vendor-bottom-note">
+        <span>✦</span>
+        Strong partnerships build stronger teams.
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,384 @@
+
+{% extends "base.html" %}
+
+{% block heading %}Dashboard{% endblock %}
+
+{% block content %}
+
+<div class="tb-dashboard">
+
+    <!-- WELCOME HERO -->
+    <section class="tb-hero">
+        <div class="tb-hero-glow tb-glow-one"></div>
+        <div class="tb-hero-glow tb-glow-two"></div>
+
+        <div class="tb-hero-content">
+            <div class="tb-live-label">
+                <span class="tb-live-dot"></span>
+                YOUR TALENT WORKSPACE
+            </div>
+
+            <h2>Let's build something <span>great.</span></h2>
+
+            <p>
+                Every great company starts with great people.
+                Here's what's happening in your recruitment workspace.
+            </p>
+
+            <div class="tb-hero-actions">
+                <a href="/candidates/new" class="tb-primary-btn">
+                    <span>＋</span> Add Candidate
+                </a>
+                <a href="/candidates" class="tb-hero-secondary">
+                    Explore talent pool <span>↗</span>
+                </a>
+            </div>
+
+            <div class="tb-hero-footer">
+                <span>✦</span> Your next great hire starts here.
+            </div>
+        </div>
+
+        <div class="tb-hero-visual">
+            <div class="tb-visual-ring tb-ring-one"></div>
+            <div class="tb-visual-ring tb-ring-two"></div>
+            <div class="tb-visual-orbit-dot"></div>
+
+            <div class="tb-visual-card">
+                <div class="tb-visual-icon">TB</div>
+                <span class="tb-visual-overline">TALENTBRIDGE</span>
+                <strong>People first.</strong>
+                <p>Possibilities follow.</p>
+                <div class="tb-visual-decoration">
+                    <span></span><span></span><span></span>
+                </div>
+            </div>
+
+            <div class="tb-floating-note">
+                <span class="tb-floating-icon">✧</span>
+                <div>
+                    <strong>Great talent</strong>
+                    <small>Great possibilities</small>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- KPI OVERVIEW -->
+    <section class="tb-metrics-section">
+
+        <div class="tb-section-heading">
+            <div>
+                <span class="tb-kicker">YOUR WORKSPACE AT A GLANCE</span>
+                <h3>Recruitment overview</h3>
+                <p>Your hiring activity, all in one place.</p>
+            </div>
+            <span class="tb-overview-label">
+                <span class="tb-live-dot"></span> Workspace overview
+            </span>
+        </div>
+
+        <div class="tb-metric-grid">
+
+            <article class="tb-metric-card tb-metric-purple">
+                <div class="tb-metric-top">
+                    <div class="tb-metric-icon">♙</div>
+                    <span class="tb-metric-label">TALENT POOL</span>
+                    <span class="tb-metric-arrow">↗</span>
+                </div>
+                <h2>{{ metrics.candidates }}</h2>
+                <strong>Total Candidates</strong>
+                <p>Registered candidate profiles</p>
+                <div class="tb-metric-bottom">
+                    <span>Candidate directory</span>
+                    <a href="/candidates">Explore →</a>
+                </div>
+                <div class="tb-metric-shape"></div>
+            </article>
+
+            <article class="tb-metric-card tb-metric-blue">
+                <div class="tb-metric-top">
+                    <div class="tb-metric-icon">▤</div>
+                    <span class="tb-metric-label">OPPORTUNITIES</span>
+                    <span class="tb-metric-arrow">↗</span>
+                </div>
+                <h2>{{ metrics.jobs }}</h2>
+                <strong>Open Positions</strong>
+                <p>Currently available job openings</p>
+                <div class="tb-metric-bottom">
+                    <span>Job management</span>
+                    <a href="/jobs">Explore →</a>
+                </div>
+                <div class="tb-metric-shape"></div>
+            </article>
+
+            <article class="tb-metric-card tb-metric-pink">
+                <div class="tb-metric-top">
+                    <div class="tb-metric-icon">⇄</div>
+                    <span class="tb-metric-label">APPLICATIONS</span>
+                    <span class="tb-metric-arrow">↗</span>
+                </div>
+                <h2>{{ metrics.applications }}</h2>
+                <strong>Total Applications</strong>
+                <p>Applications received</p>
+                <div class="tb-metric-bottom">
+                    <span>Application tracking</span>
+                    <a href="/applications">Explore →</a>
+                </div>
+                <div class="tb-metric-shape"></div>
+            </article>
+
+            <article class="tb-metric-card tb-metric-peach">
+                <div class="tb-metric-top">
+                    <div class="tb-metric-icon">◷</div>
+                    <span class="tb-metric-label">SCHEDULING</span>
+                    <span class="tb-metric-arrow">↗</span>
+                </div>
+                <h2>{{ metrics.interviews }}</h2>
+                <strong>Upcoming Interviews</strong>
+                <p>Scheduled interview sessions</p>
+                <div class="tb-metric-bottom">
+                    <span>Interview calendar</span>
+                    <a href="/interviews">Explore →</a>
+                </div>
+                <div class="tb-metric-shape"></div>
+            </article>
+
+        </div>
+    </section>
+
+
+    <!-- MAIN DASHBOARD GRID -->
+    <section class="tb-main-grid">
+
+        <!-- RECRUITMENT PIPELINE -->
+        <div class="tb-panel tb-pipeline-panel">
+            <div class="tb-panel-heading">
+                <div>
+                    <span class="tb-kicker">TALENT JOURNEY</span>
+                    <h3>Recruitment pipeline</h3>
+                    <p>Monitor candidate progress across hiring stages.</p>
+                </div>
+                <span class="tb-heading-icon">⌁</span>
+            </div>
+
+            <div class="tb-pipeline-content">
+                {% for stage, count in pipeline_counts.items() %}
+                <div class="tb-pipeline-row">
+                    <div class="tb-pipeline-info">
+                        <span class="tb-pipeline-name">{{ stage }}</span>
+                        <strong>{{ count }}</strong>
+                    </div>
+                    <div class="tb-pipeline-track">
+                        <div class="tb-pipeline-fill"
+                             style="width: {{ [count * 10, 100]|min }}%;">
+                        </div>
+                    </div>
+                </div>
+                {% else %}
+                <div class="tb-empty-message">
+                    Pipeline information will appear here as candidates progress.
+                </div>
+                {% endfor %}
+            </div>
+
+            <a href="/applications" class="tb-panel-link">
+                View applications <span>→</span>
+            </a>
+        </div>
+
+
+        <!-- QUICK ACCESS -->
+        <div class="tb-panel tb-shortcuts-panel">
+            <div class="tb-panel-heading">
+                <div>
+                    <span class="tb-kicker">WORKSPACE TOOLS</span>
+                    <h3>Quick access</h3>
+                    <p>Your essential recruitment tools.</p>
+                </div>
+            </div>
+
+            <div class="tb-shortcuts">
+
+                <a href="/candidates/new" class="tb-shortcut">
+                    <span class="tb-shortcut-icon shortcut-purple">♙</span>
+                    <span class="tb-shortcut-copy">
+                        <strong>Add candidate</strong>
+                        <small>Create a candidate profile</small>
+                    </span>
+                    <span class="tb-shortcut-arrow">↗</span>
+                </a>
+
+                <a href="/jobs" class="tb-shortcut">
+                    <span class="tb-shortcut-icon shortcut-blue">▤</span>
+                    <span class="tb-shortcut-copy">
+                        <strong>Manage jobs</strong>
+                        <small>Explore job openings</small>
+                    </span>
+                    <span class="tb-shortcut-arrow">↗</span>
+                </a>
+
+                <a href="/applications" class="tb-shortcut">
+                    <span class="tb-shortcut-icon shortcut-pink">⇄</span>
+                    <span class="tb-shortcut-copy">
+                        <strong>Applications</strong>
+                        <small>Track candidate applications</small>
+                    </span>
+                    <span class="tb-shortcut-arrow">↗</span>
+                </a>
+
+                <a href="/interviews" class="tb-shortcut">
+                    <span class="tb-shortcut-icon shortcut-peach">◷</span>
+                    <span class="tb-shortcut-copy">
+                        <strong>Interviews</strong>
+                        <small>Manage interview schedules</small>
+                    </span>
+                    <span class="tb-shortcut-arrow">↗</span>
+                </a>
+
+            </div>
+        </div>
+
+    </section>
+
+
+    <!-- SOURCING PLATFORMS -->
+    <section class="tb-platform-section">
+        <div class="tb-section-heading">
+            <div>
+                <span class="tb-kicker">DISCOVER GREAT PEOPLE</span>
+                <h3>Talent sourcing platforms</h3>
+                <p>Explore external platforms to discover potential candidates.</p>
+            </div>
+            <span class="tb-platform-count">04 PLATFORMS</span>
+        </div>
+
+        <div class="tb-platform-grid">
+
+            <a href="https://www.linkedin.com/"
+               target="_blank" rel="noopener noreferrer"
+               class="tb-platform-card">
+                <div class="tb-platform-top">
+                    <span class="tb-platform-brand linkedin-brand">in</span>
+                    <span class="tb-external-arrow">↗</span>
+                </div>
+                <strong>LinkedIn</strong>
+                <p>Connect with experienced professionals and industry talent.</p>
+                <span class="tb-platform-action">Explore platform →</span>
+            </a>
+
+            <a href="https://www.naukri.com/"
+               target="_blank" rel="noopener noreferrer"
+               class="tb-platform-card">
+                <div class="tb-platform-top">
+                    <span class="tb-platform-brand naukri-brand">N</span>
+                    <span class="tb-external-arrow">↗</span>
+                </div>
+                <strong>Naukri</strong>
+                <p>Discover job seekers and explore candidate profiles.</p>
+                <span class="tb-platform-action">Explore platform →</span>
+            </a>
+
+            <a href="https://internshala.com/"
+               target="_blank" rel="noopener noreferrer"
+               class="tb-platform-card">
+                <div class="tb-platform-top">
+                    <span class="tb-platform-brand intern-brand">IS</span>
+                    <span class="tb-external-arrow">↗</span>
+                </div>
+                <strong>Internshala</strong>
+                <p>Find interns and talented early-career professionals.</p>
+                <span class="tb-platform-action">Explore platform →</span>
+            </a>
+
+            <a href="https://www.indeed.com/"
+               target="_blank" rel="noopener noreferrer"
+               class="tb-platform-card">
+                <div class="tb-platform-top">
+                    <span class="tb-platform-brand indeed-brand">i</span>
+                    <span class="tb-external-arrow">↗</span>
+                </div>
+                <strong>Indeed</strong>
+                <p>Explore job seekers and potential candidate resumes.</p>
+                <span class="tb-platform-action">Explore platform →</span>
+            </a>
+
+        </div>
+    </section>
+
+
+    <!-- RECENT CANDIDATES -->
+    <section class="tb-panel tb-recent-panel">
+
+        <div class="tb-panel-heading tb-recent-heading">
+            <div>
+                <span class="tb-kicker">YOUR GROWING TALENT POOL</span>
+                <h3>Recently added candidates</h3>
+                <p>A look at the latest profiles in your recruitment workspace.</p>
+            </div>
+            <a href="/candidates" class="tb-outline-btn">
+                View all candidates <span>→</span>
+            </a>
+        </div>
+
+        {% if recent %}
+        <div class="table-wrap tb-recent-table-wrap">
+            <table class="tb-recent-table">
+                <thead>
+                    <tr>
+                        <th>Candidate</th>
+                        <th>Email address</th>
+                        <th>Skills & expertise</th>
+                        <th>Current status</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for c in recent %}
+                    <tr>
+                        <td>
+                            <div class="tb-candidate-identity">
+                                <span class="tb-candidate-avatar">
+                                    {{ c.full_name[0]|upper }}
+                                </span>
+                                <strong>{{ c.full_name }}</strong>
+                            </div>
+                        </td>
+                        <td>{{ c.email }}</td>
+                        <td>
+                            <span class="tb-skills-text">
+                                {{ c.skills or 'Not specified' }}
+                            </span>
+                        </td>
+                        <td>
+                            <span class="tb-status-pill">
+                                <span></span>{{ c.status }}
+                            </span>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        {% else %}
+        <div class="tb-empty-state">
+            <div class="tb-empty-icon">♙</div>
+            <h3>Your talent story starts here.</h3>
+            <p>Add your first candidate and start building your recruitment database.</p>
+            <a href="/candidates/new" class="tb-primary-btn">
+                ＋ Add your first candidate
+            </a>
+        </div>
+        {% endif %}
+
+    </section>
+
+    <div class="tb-dashboard-footer">
+        <span>✦</span> TalentBridge — Bringing great people and opportunities together.
+    </div>
+
+</div>
+
+{% endblock %}

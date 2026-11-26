@@ -1,0 +1,150 @@
+{% extends "base.html" %}
+
+{% block heading %}Candidate Profile{% endblock %}
+
+{% block content %}
+
+<div class="welcome">
+    <div>
+        <span class="eyebrow page-eyebrow">TALENTBRIDGE / CANDIDATES</span>
+        <h2>Candidate Profile <span class="heading-sparkle">✦</span></h2>
+        <p>View and manage this candidate's information.</p>
+    </div>
+
+    <div class="candidate-profile-actions">
+        <a href="{{ url_for('candidates') }}" class="button secondary">← Back</a>
+        <a href="{{ url_for('edit_candidate', candidate_id=candidate.id) }}" class="button">Edit Profile</a>
+    </div>
+</div>
+
+<div class="profile-detail profile-full-width">
+    <span>External Profile</span>
+
+    {% if candidate['profile_url'] %}
+        <a href="{{ candidate['profile_url'] }}"
+           target="_blank"
+           rel="noopener noreferrer">
+            Open LinkedIn / profile ↗
+        </a>
+    {% else %}
+        <strong>Not provided</strong>
+    {% endif %}
+</div>
+
+
+<div class="panel candidate-profile-panel">
+    <div class="candidate-profile-header">
+        <div class="candidate-profile-avatar">
+            {{ candidate.full_name[:1]|upper }}
+        </div>
+
+        <div>
+            <span class="section-kicker">CANDIDATE #{{ candidate.id }}</span>
+            <h2>{{ candidate.full_name }}</h2>
+            <p>{{ candidate.email }}</p>
+            <span class="status candidate-status">
+                <span class="status-dot"></span>
+                {{ candidate.status }}
+            </span>
+        </div>
+    </div>
+
+    <div class="profile-section">
+        <span class="section-kicker">PERSONAL INFORMATION</span>
+
+        <div class="profile-details-grid">
+            <div class="profile-detail">
+                <span>Full Name</span>
+                <strong>{{ candidate.full_name }}</strong>
+            </div>
+
+            <div class="profile-detail">
+                <span>Email Address</span>
+                <strong>{{ candidate.email }}</strong>
+            </div>
+
+            <div class="profile-detail">
+                <span>Phone Number</span>
+                <strong>{{ candidate.phone or 'Not specified' }}</strong>
+            </div>
+
+            <div class="profile-detail">
+                <span>Location</span>
+                <strong>{{ candidate.location or 'Not specified' }}</strong>
+            </div>
+        </div>
+    </div>
+
+    <div class="profile-section">
+        <span class="section-kicker">PROFESSIONAL INFORMATION</span>
+
+        <div class="profile-details-grid">
+            <div class="profile-detail">
+                <span>Experience</span>
+                <strong>{{ candidate.experience_years }} years</strong>
+            </div>
+
+            <div class="profile-detail">
+                <span>Education</span>
+                <strong>{{ candidate.education or 'Not specified' }}</strong>
+            </div>
+
+            <div class="profile-detail profile-full-width">
+                <span>Skills</span>
+                <strong>{{ candidate.skills or 'Not specified' }}</strong>
+            </div>
+
+            <div class="profile-detail">
+                <span>Candidate Since</span>
+                <strong>{{ candidate.created_at }}</strong>
+            </div>
+        </div>
+    </div>
+
+    <div class="profile-section">
+        <span class="section-kicker">RESUME</span>
+
+        {% if candidate.resume_filename %}
+            <p>
+    Resume uploaded:
+    <strong>{{ candidate.resume_filename }}</strong>
+</p>
+
+<a
+    class="button secondary"
+    href="{{ url_for('view_candidate_resume', candidate_id=candidate.id) }}"
+    target="_blank"
+>
+    View Resume
+</a>
+
+<a
+    class="button"
+    href="{{ url_for('download_candidate_resume', candidate_id=candidate.id) }}"
+>
+    Download Resume
+</a>
+        {% else %}
+            <p>No resume uploaded yet.</p>
+        {% endif %}
+
+        <form
+            action="/candidates/{{ candidate.id }}/resume"
+            method="POST"
+            enctype="multipart/form-data"
+        >
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <label for="resume">Choose resume (PDF)</label>
+            <input
+                type="file"
+                id="resume"
+                name="resume"
+                accept=".pdf,application/pdf"
+                required
+            >
+            <button type="submit" class="button">Upload Resume</button>
+        </form>
+    </div>
+</div>
+
+{% endblock %}

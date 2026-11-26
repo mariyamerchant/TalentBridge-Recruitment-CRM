@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.py[cod]
+venv/
+.venv/
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Database
+data/
+
+# Uploaded files and resumes
+uploads/
+
+# Backups
+app_security_backup.py
+
+# Logs and editor settings
+*.log
+.vscode/
+# Backup files
+*backup*
+# Unintended Python files inside templates
+templates/*.py

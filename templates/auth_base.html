@@ -1,0 +1,28 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <meta name="theme-color" content="#241536">
+    <meta name="description" content="Secure TalentBridge Recruitment CRM login.">
+
+    <title>TalentBridge | Secure Access</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='responsive.css') }}">
+</head>
+
+<body class="tb-app">
+
+    <div class="tb-ambient tb-ambient-one"></div>
+    <div class="tb-ambient tb-ambient-two"></div>
+    <div class="tb-ambient tb-ambient-three"></div>
+
+    <main class="tb-auth-main">
+        {% block content %}{% endblock %}
+    </main>
+
+</body>
+</html>

@@ -1,0 +1,347 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <meta name="theme-color" content="#241536">
+    <meta name="description" content="TalentBridge Recruitment CRM - Your talent management workspace.">
+
+    <title>TalentBridge | Recruitment CRM</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='responsive.css') }}">
+</head>
+
+<body class="tb-app">
+
+    <!-- Ambient background effects -->
+    <div class="tb-ambient tb-ambient-one"></div>
+    <div class="tb-ambient tb-ambient-two"></div>
+    <div class="tb-ambient tb-ambient-three"></div>
+
+    <!-- Navigation progress -->
+    <div class="tb-route-progress" id="routeProgress">
+        <span></span>
+    </div>
+
+    <div class="layout">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar tb-sidebar">
+
+            <a href="/" class="brand-link">
+                <div class="brand-mark tb-brand-mark">
+                    TB
+                    <span class="tb-brand-glow"></span>
+                </div>
+
+                <div class="brand-copy">
+                    <span class="brand-name">TalentBridge</span>
+                    <span class="brand-caption">RECRUITMENT CRM</span>
+                </div>
+
+                <span class="tb-brand-sparkle">✦</span>
+            </a>
+
+            <div class="tb-sidebar-divider"></div>
+
+            <div class="sidebar-label">
+                <span>WORKSPACE</span>
+                <span class="tb-sidebar-label-line"></span>
+            </div>
+
+            <nav class="sidebar-nav">
+
+                <a href="/"
+                   class="nav-link {% if request.path == '/' %}active{% endif %}">
+                    <span class="nav-icon">▦</span>
+                    <span class="tb-nav-text">Dashboard</span>
+                    {% if request.path == '/' %}
+                        <span class="active-dot"></span>
+                    {% endif %}
+                </a>
+
+                <a href="/candidates"
+                   class="nav-link {% if request.path.startswith('/candidates') %}active{% endif %}">
+                    <span class="nav-icon">♙</span>
+                    <span class="tb-nav-text">Candidates</span>
+                    {% if request.path.startswith('/candidates') %}
+                        <span class="active-dot"></span>
+                    {% endif %}
+                </a>
+
+                <a href="/jobs"
+                   class="nav-link {% if request.path.startswith('/jobs') %}active{% endif %}">
+                    <span class="nav-icon">▤</span>
+                    <span class="tb-nav-text">Jobs</span>
+                    {% if request.path.startswith('/jobs') %}
+                        <span class="active-dot"></span>
+                    {% endif %}
+                </a>
+
+                <a href="/applications"
+                   class="nav-link {% if request.path.startswith('/applications') %}active{% endif %}">
+                    <span class="nav-icon">⇄</span>
+                    <span class="tb-nav-text">Applications</span>
+                    {% if request.path.startswith('/applications') %}
+                        <span class="active-dot"></span>
+                    {% endif %}
+                </a>
+
+                <a href="/interviews"
+                   class="nav-link {% if request.path.startswith('/interviews') %}active{% endif %}">
+                    <span class="nav-icon">◷</span>
+                    <span class="tb-nav-text">Interviews</span>
+                    {% if request.path.startswith('/interviews') %}
+                        <span class="active-dot"></span>
+                    {% endif %}
+                </a>
+
+                <div class="tb-nav-separator">
+                    <span>COMMUNICATION</span>
+                </div>
+
+                <a href="/ivr"
+                   class="nav-link {% if request.path.startswith('/ivr') %}active{% endif %}">
+                    <span class="nav-icon">☎</span>
+                    <span class="tb-nav-text">IVR Calls</span>
+                    {% if request.path.startswith('/ivr') %}
+                        <span class="active-dot"></span>
+                    {% endif %}
+                </a>
+
+                <a href="/whatsapp"
+                   class="nav-link {% if request.path.startswith('/whatsapp') %}active{% endif %}">
+                    <span class="nav-icon">▣</span>
+                    <span class="tb-nav-text">WhatsApp</span>
+                    {% if request.path.startswith('/whatsapp') %}
+                        <span class="active-dot"></span>
+                    {% endif %}
+                </a>
+
+                <div class="tb-nav-separator">
+                    <span>PARTNERS</span>
+                </div>
+
+                <a href="/vendors"
+                   class="nav-link {% if request.path.startswith('/vendors') %}active{% endif %}">
+                    <span class="nav-icon">♧</span>
+                    <span class="tb-nav-text">Vendor Portal</span>
+                    {% if request.path.startswith('/vendors') %}
+                        <span class="active-dot"></span>
+                    {% endif %}
+                </a>
+
+            </nav>
+
+            <!-- SIDEBAR BOTTOM -->
+            <div class="sidebar-bottom">
+
+                <div class="sidebar-decoration tb-sidebar-decoration">
+                    <span class="decoration-star">✦</span>
+
+                    <p>Great teams start<br>with great people.</p>
+
+                    <span class="decoration-caption">
+                        YOUR TALENT JOURNEY
+                    </span>
+
+                    <div class="tb-decoration-orb"></div>
+                </div>
+
+                <div class="sidebar-footer">
+                    <span class="footer-status"></span>
+                    Recruitment Workspace
+                    <small>Version 1.0</small>
+                </div>
+
+            </div>
+
+        </aside>
+
+
+        <!-- MAIN CONTENT -->
+        <main class="main tb-main">
+
+            <!-- TOPBAR -->
+            <header class="topbar tb-topbar">
+
+                <div class="header-title">
+                    <p class="eyebrow">
+                        TALENT MANAGEMENT
+                        <span>/</span>
+                        WORKSPACE
+                    </p>
+
+                    <h1>{% block heading %}Dashboard{% endblock %}</h1>
+                </div>
+
+                <div class="tb-topbar-right">
+
+                    <div class="tb-workspace-status">
+                        <span class="footer-status"></span>
+                        <span>Workspace active</span>
+                    </div>
+
+                    
+<div class="profile tb-profile">
+    <div class="avatar">HR</div>
+
+    <div class="profile-info">
+        <strong>{{ session.get("user_name", "HR Manager") }}</strong>
+        <small>{{ session.get("user_role", "Administrator")|capitalize }}</small>
+    </div>
+
+    <form method="POST" action="{{ url_for('logout') }}"
+          style="margin-left: 12px;">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <button type="submit"
+                style="border: none; border-radius: 9px; padding: 9px 13px;
+                       background: #f2eaff; color: #5943a8;
+                       font-weight: 700; cursor: pointer;">
+            Logout
+        </button>
+    </form>
+</div>
+
+
+                </div>
+
+            </header>
+
+
+            <!-- FLASH NOTIFICATIONS -->
+            <div class="tb-notification-area" id="notificationArea">
+
+                {% with messages = get_flashed_messages(with_categories=true) %}
+                    {% for category, message in messages %}
+                        <div class="message {{ category }} tb-notification">
+                            <span class="tb-notification-symbol">
+                                {% if category == 'success' %}
+                                    ✓
+                                {% elif category == 'error' or category == 'danger' %}
+                                    !
+                                {% else %}
+                                    ✦
+                                {% endif %}
+                            </span>
+
+                            <span class="tb-notification-text">
+                                {{ message }}
+                            </span>
+
+                            <button type="button"
+                                    class="tb-notification-close"
+                                    aria-label="Dismiss notification">
+                                ×
+                            </button>
+                        </div>
+                    {% endfor %}
+                {% endwith %}
+
+            </div>
+
+
+            <!-- PAGE CONTENT -->
+            <section class="content tb-page-content">
+                <div class="tb-page-inner">
+                    {% block content %}{% endblock %}
+                </div>
+            </section>
+
+
+            <!-- FOOTER -->
+            <footer class="footer tb-footer">
+                <span>✦</span>
+                TalentBridge CRM
+                <span class="footer-separator">·</span>
+                Recruitment Management
+                <span class="tb-footer-right">
+                    MADE FOR GREAT TEAMS
+                </span>
+            </footer>
+
+        </main>
+
+    </div>
+
+
+    <!-- INTERACTION SCRIPTS -->
+    <script>
+    document.addEventListener("DOMContentLoaded", function () {
+
+        // Navigation loading indicator
+        const progress = document.getElementById("routeProgress");
+
+        document.querySelectorAll(
+            '.sidebar-nav a[href], .tb-page-content a[href]'
+        ).forEach(function (link) {
+
+            link.addEventListener("click", function (event) {
+
+                const href = link.getAttribute("href");
+
+                if (
+                    !href ||
+                    href.startsWith("#") ||
+                    event.ctrlKey ||
+                    event.metaKey ||
+                    event.shiftKey ||
+                    event.altKey ||
+                    link.target === "_blank"
+                ) {
+                    return;
+                }
+
+                const destination = new URL(href, window.location.href);
+
+                if (destination.origin !== window.location.origin) {
+                    return;
+                }
+
+                if (
+                    destination.pathname === window.location.pathname &&
+                    destination.search === window.location.search
+                ) {
+                    return;
+                }
+
+                progress.classList.add("is-loading");
+            });
+        });
+
+
+        // Reset navigation indicator after page load / back navigation
+        window.addEventListener("pageshow", function () {
+            progress.classList.remove("is-loading");
+        });
+
+
+        // Flash notification dismiss
+        document.querySelectorAll(".tb-notification-close").forEach(
+            function (button) {
+
+                button.addEventListener("click", function () {
+                    const notification = button.closest(".tb-notification");
+
+                    if (notification) {
+                        notification.classList.add("is-dismissed");
+
+                        setTimeout(function () {
+                            notification.remove();
+                        }, 250);
+                    }
+                });
+
+            }
+        );
+
+    });
+    </script>
+
+</body>
+</html>

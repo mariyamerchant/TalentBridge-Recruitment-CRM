@@ -1,0 +1,149 @@
+{% extends "base.html" %}
+
+{% block heading %}Add Candidate{% endblock %}
+
+{% block content %}
+
+<div class="welcome form-welcome">
+    <div>
+        <span class="section-eyebrow">CANDIDATE MANAGEMENT</span>
+        <h2>Create Candidate Profile</h2>
+        <p>Add personal and professional details to your recruitment database.</p>
+    </div>
+    <div class="welcome-icon">✦</div>
+</div>
+
+<div class="panel form-panel candidate-form-panel">
+
+    <div class="panel-heading">
+        <div>
+            <span class="section-eyebrow">NEW RECORD</span>
+            <h3>Personal & Professional Details</h3>
+            <p>Fill in the information below to register a candidate.</p>
+        </div>
+        <span class="required-note">* Required fields</span>
+    </div>
+
+    <form method="post" class="record-form">
+
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+        <div class="form-grid">
+
+
+            <label class="full-width">
+    <span>LinkedIn / External Profile URL</span>
+    <input
+        type="url"
+        name="profile_url"
+        placeholder="https://www.linkedin.com/in/..."
+    >
+    <small>Optional. Use a profile URL shared by the candidate.</small>
+</label>
+
+
+            <label>
+                <span>Source Platform</span>
+                <select name="source_platform">
+                    <option value="Direct" selected>Direct / Other</option>
+                    <option value="LinkedIn">LinkedIn</option>
+                    <option value="Naukri">Naukri</option>
+                    <option value="Internshala">Internshala</option>
+                    <option value="Indeed">Indeed</option>
+                </select>
+            </label>
+
+            <label>
+                <span>Full Name <b>*</b></span>
+                <input
+                    type="text"
+                    name="full_name"
+                    placeholder="e.g. Aanya Mehta"
+                    required
+                >
+            </label>
+
+            <label>
+                <span>Email Address <b>*</b></span>
+                <input
+                    type="email"
+                    name="email"
+                    placeholder="aanya@example.com"
+                    required
+                >
+            </label>
+
+            <label>
+                <span>Phone Number</span>
+                <input
+                    type="tel"
+                    name="phone"
+                    placeholder="+91 98765 43210"
+                >
+            </label>
+
+            <label>
+                <span>Location</span>
+                <input
+                    type="text"
+                    name="location"
+                    placeholder="e.g. Mumbai"
+                >
+            </label>
+
+            <label class="full-width">
+                <span>Skills</span>
+                <input
+                    type="text"
+                    name="skills"
+                    placeholder="e.g. Python, SQL, Power BI"
+                >
+                <small>Separate multiple skills using commas.</small>
+            </label>
+
+            <label>
+                <span>Years of Experience</span>
+                <input
+                    type="number"
+                    name="experience_years"
+                    min="0"
+                    step="1"
+                    value="0"
+                >
+            </label>
+
+            <label>
+                <span>Education</span>
+                <input
+                    type="text"
+                    name="education"
+                    placeholder="e.g. B.Sc. Information Technology"
+                >
+            </label>
+
+            <label>
+                <span>Availability / Status</span>
+                <select name="status">
+                    <option value="Available" selected>Available</option>
+                    <option value="Not Available">Not Available</option>
+                </select>
+            </label>
+
+        </div>
+
+        <div class="form-actions">
+            <a href="/candidates" class="button secondary">
+                Cancel
+            </a>
+
+            <button type="submit" class="button">
+                <span>Save Candidate</span>
+                <span>↗</span>
+            </button>
+        </div>
+
+    </form>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,848 @@
+
+{% extends "base.html" %}
+
+{% block heading %}WhatsApp Demo{% endblock %}
+
+{% block content %}
+<style>
+/* TALENTBRIDGE — WHATSAPP EXPERIENCE */
+.wa-page {
+    --wa-purple: #7652d4;
+    --wa-deep: #382253;
+    --wa-green: #20a66a;
+    --wa-ink: #302448;
+    --wa-muted: #9186a5;
+    color: var(--wa-ink);
+    animation: waEnter .55s ease both;
+}
+
+@keyframes waEnter {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.wa-hero {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+    padding: 32px 36px;
+    border-radius: 24px;
+    color: white;
+    background:
+        radial-gradient(circle at 85% 20%, #b58aff66, transparent 28%),
+        linear-gradient(115deg, #24183f, #56347e 58%, #895bd0);
+    box-shadow: 0 18px 42px #53317d2c;
+}
+
+.wa-hero::before,
+.wa-hero::after {
+    content: "";
+    position: absolute;
+    border: 1px solid #ffffff22;
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.wa-hero::before {
+    width: 260px;
+    height: 260px;
+    right: 7%;
+    top: -150px;
+}
+
+.wa-hero::after {
+    width: 190px;
+    height: 190px;
+    right: 20%;
+    bottom: -145px;
+}
+
+.wa-hero-content { position: relative; z-index: 1; }
+
+.wa-brandline {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin-bottom: 17px;
+    color: #e4d5ff;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.7px;
+}
+
+.wa-brandmark {
+    display: grid;
+    place-items: center;
+    width: 35px;
+    height: 35px;
+    border-radius: 12px;
+    color: white;
+    font-size: 13px;
+    font-weight: 900;
+    background: linear-gradient(145deg, #b99aff, #8053d7);
+    box-shadow: 0 5px 18px #160b2e55;
+}
+
+.wa-hero h2 {
+    margin: 0 0 9px;
+    color: white;
+    font-size: clamp(25px, 3vw, 34px);
+    letter-spacing: -1.1px;
+}
+
+.wa-hero p {
+    max-width: 570px;
+    margin: 0;
+    color: #e2d7f2;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.wa-demo-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 18px;
+    padding: 8px 12px;
+    border: 1px solid #ffffff2b;
+    border-radius: 30px;
+    background: #ffffff12;
+    color: #fff;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.wa-live-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #67e5a8;
+    box-shadow: 0 0 10px #67e5a8;
+}
+
+.wa-hero-art {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    flex: 0 0 125px;
+    width: 125px;
+    height: 125px;
+    border: 1px solid #ffffff35;
+    border-radius: 35px;
+    background: #ffffff18;
+    box-shadow: inset 0 0 30px #ffffff12, 0 15px 35px #24143c30;
+    transform: rotate(7deg);
+    animation: waFloat 4s ease-in-out infinite;
+}
+
+.wa-hero-art span {
+    color: #fff;
+    font-size: 65px;
+}
+
+@keyframes waFloat {
+    0%, 100% { transform: translateY(0) rotate(7deg); }
+    50% { transform: translateY(-9px) rotate(3deg); }
+}
+
+.wa-section-heading {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: 15px;
+    margin: 27px 0 15px;
+}
+
+.wa-kicker {
+    display: block;
+    margin-bottom: 6px;
+    color: #9068db;
+    font-size: 9px;
+    font-weight: 900;
+    letter-spacing: 1.7px;
+}
+
+.wa-section-heading h3 {
+    margin: 0;
+    color: var(--wa-ink);
+    font-size: 19px;
+    letter-spacing: -.4px;
+}
+
+.wa-section-heading p {
+    margin: 5px 0 0;
+    color: var(--wa-muted);
+    font-size: 11px;
+}
+
+.wa-info-pill {
+    padding: 8px 12px;
+    border: 1px solid #d9f1e4;
+    border-radius: 30px;
+    background: #effaf3;
+    color: #188354;
+    font-size: 10px;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+.wa-notice {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin: 18px 0 22px;
+    padding: 14px 17px;
+    border: 1px solid #eadcfb;
+    border-radius: 14px;
+    background: linear-gradient(100deg, #f7f1ff, #fff);
+    color: #665184;
+    font-size: 11px;
+    line-height: 1.7;
+}
+
+.wa-notice-icon {
+    display: grid;
+    place-items: center;
+    flex: 0 0 27px;
+    height: 27px;
+    border-radius: 9px;
+    background: #eadfff;
+    color: #8057ce;
+    font-weight: 900;
+}
+
+.wa-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(300px, .95fr);
+    gap: 20px;
+    align-items: stretch;
+}
+
+.wa-card {
+    min-width: 0;
+    padding: 23px;
+    border: 1px solid #e9e0f4;
+    border-radius: 19px;
+    background: #fff;
+    box-shadow: 0 8px 25px #4830640a;
+    transition: transform .25s ease, box-shadow .25s ease;
+}
+
+.wa-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 14px 32px #48306413;
+}
+
+.wa-card-heading {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    margin-bottom: 19px;
+}
+
+.wa-card-icon {
+    display: grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 12px;
+    background: #f0e9ff;
+    color: #8055d0;
+    font-size: 17px;
+}
+
+.wa-card-heading h3 {
+    margin: 0;
+    font-size: 15px;
+}
+
+.wa-card-heading p {
+    margin: 4px 0 0;
+    color: var(--wa-muted);
+    font-size: 10px;
+}
+
+.wa-form label {
+    display: block;
+    margin: 15px 0 7px;
+    color: #625575;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: .35px;
+    text-transform: uppercase;
+}
+
+.wa-form input,
+.wa-form textarea {
+    width: 100%;
+    padding: 12px 13px;
+    border: 1px solid #e5dced;
+    border-radius: 10px;
+    outline: none;
+    background: #fcfaff;
+    color: #382b4e;
+    font: inherit;
+    font-size: 12px;
+    transition: border .2s, box-shadow .2s, background .2s;
+}
+
+.wa-form textarea {
+    min-height: 125px;
+    resize: vertical;
+    line-height: 1.7;
+}
+
+.wa-form input:focus,
+.wa-form textarea:focus {
+    border-color: #9873df;
+    background: white;
+    box-shadow: 0 0 0 4px #eee6ff;
+}
+
+.wa-form input::placeholder,
+.wa-form textarea::placeholder {
+    color: #b0a5bd;
+}
+
+.wa-field-hint {
+    margin-top: 7px;
+    color: #a097ad;
+    font-size: 10px;
+}
+
+.wa-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 18px;
+}
+
+.wa-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px 17px;
+    border: 0;
+    border-radius: 10px;
+    background: linear-gradient(110deg, #7049c5, #986ce0);
+    color: white;
+    font-size: 11px;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 6px 15px #8055ce30;
+    transition: transform .2s, box-shadow .2s, filter .2s;
+}
+
+.wa-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px #8055ce45;
+    filter: brightness(1.05);
+}
+
+.wa-btn:active { transform: translateY(0); }
+
+.wa-btn-secondary {
+    border: 1px solid #e8def4;
+    background: white;
+    color: #655579;
+    box-shadow: none;
+}
+
+.wa-btn-secondary:hover {
+    background: #f8f4ff;
+    box-shadow: 0 5px 12px #8055ce12;
+}
+
+.wa-phone-stage {
+    display: grid;
+    place-items: center;
+    min-height: 430px;
+    padding: 20px;
+    border-radius: 15px;
+    background:
+        radial-gradient(circle at 50% 25%, #e7d9ff 0, transparent 48%),
+        linear-gradient(145deg, #f8f4ff, #f0eafa);
+}
+
+.wa-phone {
+    width: min(100%, 290px);
+    overflow: hidden;
+    border: 7px solid #30243f;
+    border-radius: 29px;
+    background: #efeae2;
+    box-shadow: 0 18px 40px #35204c35;
+}
+
+.wa-phone-top {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 13px 12px;
+    background: #075e50;
+    color: white;
+}
+
+.wa-phone-back {
+    font-size: 18px;
+    opacity: .9;
+}
+
+.wa-phone-logo {
+    display: grid;
+    place-items: center;
+    width: 33px;
+    height: 33px;
+    border: 2px solid #ffffff55;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #a98aff, #6743b2);
+    color: white;
+    font-size: 10px;
+    font-weight: 900;
+}
+
+.wa-phone-title {
+    flex: 1;
+    min-width: 0;
+}
+
+.wa-phone-title strong {
+    display: block;
+    font-size: 11px;
+}
+
+.wa-phone-title span {
+    display: block;
+    margin-top: 3px;
+    color: #c8e9dc;
+    font-size: 9px;
+}
+
+.wa-phone-actions {
+    font-size: 15px;
+    letter-spacing: 5px;
+}
+
+.wa-chat {
+    min-height: 300px;
+    padding: 15px 11px;
+    background-color: #efeae2;
+    background-image: radial-gradient(#d9d0c4 0.7px, transparent 0.7px);
+    background-size: 13px 13px;
+}
+
+.wa-chat-date {
+    width: fit-content;
+    margin: 0 auto 15px;
+    padding: 5px 10px;
+    border-radius: 7px;
+    background: #fff9;
+    color: #827b71;
+    font-size: 9px;
+    box-shadow: 0 1px 2px #0000000d;
+}
+
+.wa-message-bubble {
+    position: relative;
+    max-width: 94%;
+    margin-left: auto;
+    padding: 11px 11px 19px;
+    border-radius: 11px 3px 11px 11px;
+    background: #d9fdd3;
+    color: #294536;
+    font-size: 11px;
+    line-height: 1.65;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    box-shadow: 0 1px 2px #00000012;
+}
+
+.wa-message-time {
+    position: absolute;
+    right: 8px;
+    bottom: 4px;
+    color: #78917e;
+    font-size: 8px;
+}
+
+.wa-phone-bottom {
+    padding: 9px;
+    background: #f7f4ef;
+    color: #aaa39a;
+    font-size: 9px;
+    text-align: center;
+}
+
+.wa-preview-caption {
+    margin: 12px 0 0;
+    color: #968ba5;
+    font-size: 10px;
+    line-height: 1.6;
+    text-align: center;
+}
+
+.wa-log-card {
+    margin-top: 21px;
+}
+
+.wa-table-wrap { overflow-x: auto; }
+
+.wa-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 520px;
+}
+
+.wa-table th {
+    padding: 13px 14px;
+    background: #faf7ff;
+    color: #8e819f;
+    font-size: 9px;
+    font-weight: 900;
+    letter-spacing: .8px;
+    text-align: left;
+    text-transform: uppercase;
+}
+
+.wa-table td {
+    padding: 14px;
+    border-bottom: 1px solid #f0eaf6;
+    color: #514463;
+    font-size: 11px;
+}
+
+.wa-table tbody tr {
+    transition: background .2s;
+}
+
+.wa-table tbody tr:hover { background: #fcfaff; }
+
+.wa-candidate {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-weight: 800;
+}
+
+.wa-avatar {
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    border-radius: 10px;
+    background: linear-gradient(140deg, #e9dcff, #c9adfa);
+    color: #6541ac;
+    font-size: 10px;
+    font-weight: 900;
+}
+
+.wa-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 9px;
+    border-radius: 20px;
+    background: #edf9f1;
+    color: #188352;
+    font-size: 9px;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+.wa-status::before {
+    content: "";
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: #26ad70;
+}
+
+.wa-empty {
+    padding: 22px;
+    color: #9b91a8;
+    font-size: 11px;
+    text-align: center;
+}
+
+.wa-footer-note {
+    margin-top: 13px;
+    color: #a197ae;
+    font-size: 10px;
+    text-align: center;
+}
+
+@media (max-width: 850px) {
+    .wa-layout { grid-template-columns: 1fr; }
+    .wa-phone-stage { min-height: 390px; }
+}
+
+@media (max-width: 600px) {
+    .wa-hero { padding: 25px 21px; }
+    .wa-hero-art { flex-basis: 75px; width: 75px; height: 75px; border-radius: 23px; }
+    .wa-hero-art span { font-size: 40px; }
+    .wa-card { padding: 17px; }
+    .wa-section-heading { align-items: flex-start; flex-direction: column; }
+}
+
+@media (max-width: 420px) {
+    .wa-hero-art { display: none; }
+    .wa-actions .wa-btn { flex: 1; }
+}
+</style>
+
+<div class="wa-page">
+
+    <section class="wa-hero">
+        <div class="wa-hero-content">
+            <div class="wa-brandline">
+                <span class="wa-brandmark">TB</span>
+                TALENTBRIDGE / COMMUNICATION HUB
+            </div>
+            <h2>Conversations that move hiring forward.</h2>
+            <p>
+                Create candidate notification previews, personalise messages
+                and explore how TalentBridge can keep applicants informed.
+            </p>
+            <div class="wa-demo-pill">
+                <span class="wa-live-dot"></span>
+                WHATSAPP NOTIFICATION DEMO
+            </div>
+        </div>
+        <div class="wa-hero-art" aria-hidden="true">
+            <span>✉</span>
+        </div>
+    </section>
+
+    <div class="wa-notice" role="note">
+        <span class="wa-notice-icon">i</span>
+        <div>
+            <strong>Demo environment</strong><br>
+            This page creates message previews and sample activity only.
+            No WhatsApp messages are sent and no candidates are contacted.
+        </div>
+    </div>
+
+    <div class="wa-section-heading">
+        <div>
+            <span class="wa-kicker">MESSAGE WORKSPACE</span>
+            <h3>Build a candidate notification</h3>
+            <p>Personalise a message and see how it could appear to a candidate.</p>
+        </div>
+        <span class="wa-info-pill">● PREVIEW MODE</span>
+    </div>
+
+    <div class="wa-layout">
+
+        <section class="wa-card">
+            <div class="wa-card-heading">
+                <span class="wa-card-icon">✎</span>
+                <div>
+                    <h3>Create message</h3>
+                    <p>Enter the details for your notification</p>
+                </div>
+            </div>
+
+            <form class="wa-form" id="waForm">
+                <label for="candidate">Candidate name</label>
+                <input id="candidate" type="text" value="Aarav Deshmukh"
+                       placeholder="Enter candidate name">
+
+                <label for="job">Job title</label>
+                <input id="job" type="text" value="Customer Support Associate"
+                       placeholder="Enter job title">
+
+                <label for="message">Message template</label>
+                <textarea id="message">Hi {candidate}, your application for {job} has been received. We’ll share updates about your application status here.</textarea>
+                <p class="wa-field-hint">
+                    Use <strong>{candidate}</strong> and <strong>{job}</strong>
+                    to insert the candidate's details automatically.
+                </p>
+
+                <div class="wa-actions">
+                    <button type="button" class="wa-btn" id="previewButton">
+                        Preview message <span>↗</span>
+                    </button>
+                    <button type="button" class="wa-btn wa-btn-secondary" id="resetButton">
+                        Reset
+                    </button>
+                </div>
+            </form>
+        </section>
+
+        <section class="wa-card">
+            <div class="wa-card-heading">
+                <span class="wa-card-icon" style="background:#e5f7ed;color:#16895a;">◉</span>
+                <div>
+                    <h3>Live message preview</h3>
+                    <p>A WhatsApp-inspired candidate view</p>
+                </div>
+            </div>
+
+            <div class="wa-phone-stage">
+                <div class="wa-phone">
+                    <div class="wa-phone-top">
+                        <span class="wa-phone-back">‹</span>
+                        <span class="wa-phone-logo">TB</span>
+                        <div class="wa-phone-title">
+                            <strong>TalentBridge</strong>
+                            <span>Recruitment updates</span>
+                        </div>
+                        <span class="wa-phone-actions">⋮</span>
+                    </div>
+
+                    <div class="wa-chat">
+                        <div class="wa-chat-date">TODAY</div>
+                        <div class="wa-message-bubble" id="messagePreview"
+                             aria-live="polite">Hi Aarav Deshmukh, your application for Customer Support Associate has been received. We’ll share updates about your application status here.
+                            <span class="wa-message-time">10:30 ✓✓</span>
+                        </div>
+                    </div>
+
+                    <div class="wa-phone-bottom">
+                        TalentBridge · Preview only
+                    </div>
+                </div>
+            </div>
+
+            <p class="wa-preview-caption">
+                This is a visual preview, not a live WhatsApp conversation.
+            </p>
+        </section>
+
+    </div>
+
+    <section class="wa-card wa-log-card">
+        <div class="wa-card-heading">
+            <span class="wa-card-icon">▤</span>
+            <div>
+                <h3>Sample message activity</h3>
+                <p>Preview history generated during this session</p>
+            </div>
+        </div>
+
+        <div class="wa-table-wrap">
+            <table class="wa-table">
+                <thead>
+                    <tr>
+                        <th>Candidate</th>
+                        <th>Notification</th>
+                        <th>Activity</th>
+                    </tr>
+                </thead>
+                <tbody id="messageLog">
+                    <tr>
+                        <td>
+                            <div class="wa-candidate">
+                                <span class="wa-avatar">AD</span>
+                                Aarav Deshmukh
+                            </div>
+                        </td>
+                        <td>Application received</td>
+                        <td><span class="wa-status">Preview only</span></td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="wa-candidate">
+                                <span class="wa-avatar">KD</span>
+                                Kiara Desai
+                            </div>
+                        </td>
+                        <td>Interview reminder</td>
+                        <td><span class="wa-status">Preview only</span></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <p class="wa-footer-note">
+            ✦ TalentBridge CRM · Communication workspace · Demo only
+        </p>
+    </section>
+
+</div>
+
+<script>
+(function () {
+    const candidateInput = document.getElementById("candidate");
+    const jobInput = document.getElementById("job");
+    const messageInput = document.getElementById("message");
+    const messagePreview = document.getElementById("messagePreview");
+    const messageLog = document.getElementById("messageLog");
+
+    const defaultMessage =
+        "Hi {candidate}, your application for {job} has been received. We’ll share updates about your application status here.";
+
+    function makePreview() {
+        const candidate = candidateInput.value.trim() || "Candidate";
+        const job = jobInput.value.trim() || "the role";
+
+        return messageInput.value
+            .replaceAll("{candidate}", candidate)
+            .replaceAll("{job}", job);
+    }
+
+    function updatePreview() {
+        messagePreview.textContent = makePreview();
+
+        const time = document.createElement("span");
+        time.className = "wa-message-time";
+        time.textContent = "10:30 ✓✓";
+        messagePreview.appendChild(time);
+    }
+
+    document.getElementById("previewButton").addEventListener("click", function () {
+        const candidate = candidateInput.value.trim() || "Candidate";
+        updatePreview();
+
+        const row = document.createElement("tr");
+
+        const nameCell = document.createElement("td");
+        const candidateWrap = document.createElement("div");
+        candidateWrap.className = "wa-candidate";
+
+        const avatar = document.createElement("span");
+        avatar.className = "wa-avatar";
+        avatar.textContent = candidate
+            .split(/\s+/)
+            .slice(0, 2)
+            .map(part => part.charAt(0).toUpperCase())
+            .join("");
+
+        const name = document.createElement("span");
+        name.textContent = candidate;
+
+        candidateWrap.append(avatar, name);
+        nameCell.appendChild(candidateWrap);
+
+        const typeCell = document.createElement("td");
+        typeCell.textContent = "Custom message preview";
+
+        const statusCell = document.createElement("td");
+        const status = document.createElement("span");
+        status.className = "wa-status";
+        status.textContent = "Preview only";
+        statusCell.appendChild(status);
+
+        row.append(nameCell, typeCell, statusCell);
+        messageLog.prepend(row);
+    });
+
+    document.getElementById("resetButton").addEventListener("click", function () {
+        candidateInput.value = "Aarav Deshmukh";
+        jobInput.value = "Customer Support Associate";
+        messageInput.value = defaultMessage;
+        updatePreview();
+    });
+
+    [candidateInput, jobInput, messageInput].forEach(input => {
+        input.addEventListener("input", updatePreview);
+    });
+
+    updatePreview();
+})();
+</script>
+{% endblock %}

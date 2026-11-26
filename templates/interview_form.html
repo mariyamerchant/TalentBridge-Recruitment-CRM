@@ -1,0 +1,174 @@
+{% extends "base.html" %}
+
+{% block heading %}
+    {% if interview %}Edit Interview{% else %}Schedule Interview{% endif %}
+{% endblock %}
+
+{% block content %}
+
+<div class="welcome form-welcome">
+    <div>
+        <span class="section-eyebrow">INTERVIEW MANAGEMENT</span>
+        <h2>
+            {% if interview %}Edit Interview Details{% else %}Schedule an Interview{% endif %}
+        </h2>
+        <p>Plan the next step in your candidate selection process.</p>
+    </div>
+    <div class="welcome-icon">✧</div>
+</div>
+
+<div class="panel form-panel candidate-form-panel">
+
+    <div class="panel-heading">
+        <div>
+            <span class="section-eyebrow">
+                {% if interview %}UPDATE SCHEDULE{% else %}NEW SCHEDULE{% endif %}
+            </span>
+            <h3>Interview Details</h3>
+            <p>Choose an application and set the interview details.</p>
+        </div>
+        <span class="required-note">* Required fields</span>
+    </div>
+
+    {% if applications %}
+
+    <form method="post" class="record-form">
+
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        
+        <div class="form-grid">
+
+            <label class="full-width">
+                <span>Candidate — Job Position <b>*</b></span>
+                <select name="application_id" required>
+                    <option value="">Choose an application</option>
+                    {% for a in applications %}
+                    <option value="{{ a.id }}"
+                        {% if interview and interview.application_id == a.id %}selected{% endif %}>
+                        {{ a.full_name }} — {{ a.title }}
+                    </option>
+                    {% endfor %}
+                </select>
+                <small>Select the candidate and position for this interview.</small>
+            </label>
+
+            <label>
+                <span>Interview Date <b>*</b></span>
+                <input
+                    type="date"
+                    name="interview_date"
+                    required
+                    value="{{ interview.interview_date if interview else '' }}"
+                >
+            </label>
+
+            <label>
+                <span>Interview Time <b>*</b></span>
+                <input
+                    type="time"
+                    name="interview_time"
+                    required
+                    value="{{ interview.interview_time if interview else '' }}"
+                >
+            </label>
+
+            <label>
+                <span>Interviewer Name</span>
+                <input
+                    type="text"
+                    name="interviewer_name"
+                    placeholder="Enter interviewer name"
+                    value="{{ interview.interviewer_name if interview else '' }}"
+                >
+            </label>
+
+            <label>
+                <span>Interview Round</span>
+                <select name="interview_round">
+                    <option value="">Select a round</option>
+                    {% for round in [
+                        'HR Screening',
+                        'Technical Round',
+                        'Managerial Round',
+                        'Final Round',
+                        'Other'
+                    ] %}
+                    <option value="{{ round }}"
+                        {% if interview and interview.interview_round == round %}selected{% endif %}>
+                        {{ round }}
+                    </option>
+                    {% endfor %}
+                </select>
+            </label>
+
+            <label class="full-width">
+                <span>Interview Mode</span>
+                <select name="mode">
+                    {% for mode in ['Online', 'Offline'] %}
+                    <option value="{{ mode }}"
+                        {% if interview and interview.mode == mode %}
+                            selected
+                        {% elif not interview and mode == 'Online' %}
+                            selected
+                        {% endif %}>
+                        {{ mode }}
+                    </option>
+                    {% endfor %}
+                </select>
+            </label>
+
+            <label class="full-width">
+                <span>Structured Feedback</span>
+                <textarea
+                    name="feedback"
+                    rows="4"
+                    placeholder="Record interview feedback, strengths, concerns, and recommendation..."
+                >{{ interview.feedback if interview else '' }}</textarea>
+                <small>Optional. Add feedback after the interview.</small>
+            </label>
+
+            <label class="full-width">
+                <span>Interview Notes</span>
+                <textarea
+                    name="notes"
+                    rows="3"
+                    placeholder="Add meeting details or other notes..."
+                >{{ interview.notes if interview else '' }}</textarea>
+                <small>Optional scheduling information.</small>
+            </label>
+
+        </div>
+
+        <div class="form-actions">
+            <a href="{{ url_for('interviews') }}" class="button secondary">
+                Cancel
+            </a>
+
+            <button type="submit" class="button">
+                <span>
+                    {% if interview %}Save Changes{% else %}Schedule Interview{% endif %}
+                </span>
+                <span>↗</span>
+            </button>
+        </div>
+    </form>
+
+    {% else %}
+
+    <div class="application-empty-state">
+        <div class="empty-icon">✦</div>
+        <h3>No Eligible Applications Found</h3>
+        <p>You need to create an application before scheduling an interview.</p>
+
+        <div class="empty-actions">
+            <a href="{{ url_for('add_application') }}" class="button">
+                + Create Application
+            </a>
+        </div>
+    </div>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

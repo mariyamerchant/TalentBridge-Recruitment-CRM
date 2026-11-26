@@ -1,0 +1,319 @@
+
+{% extends "base.html" %}
+
+{% block heading %}Interviews{% endblock %}
+
+{% block content %}
+
+<div class="interviews-page">
+
+    <!-- PAGE HERO -->
+    <div class="interviews-hero">
+        <div class="interviews-hero-content">
+            <span class="interviews-eyebrow">
+                <span class="interviews-eyebrow-dot"></span>
+                TALENT ACQUISITION • INTERVIEW HUB
+            </span>
+
+            <h2>
+                Interview <span>Schedule</span>
+                <span class="interviews-sparkle">✦</span>
+            </h2>
+
+            <p>
+                Great hires begin with great conversations.
+                Organise interviews, track progress and meet your next great hire.
+            </p>
+
+            <div class="interviews-hero-meta">
+                <span>✦ Organised hiring</span>
+                <span>◷ Smarter scheduling</span>
+            </div>
+        </div>
+
+        <div class="interviews-hero-art">
+            <div class="interviews-orbit orbit-one"></div>
+            <div class="interviews-orbit orbit-two"></div>
+
+            <div class="interviews-art-card">
+                <span class="art-card-icon">◷</span>
+                <span class="art-card-label">YOUR NEXT</span>
+                <strong>Great Hire</strong>
+                <span class="art-card-bottom">STARTS HERE ✦</span>
+            </div>
+
+            <span class="interviews-floating-star star-one">✦</span>
+            <span class="interviews-floating-star star-two">✧</span>
+            <span class="interviews-floating-star star-three">✦</span>
+        </div>
+
+        <a href="{{ url_for('add_interview') }}" class="interviews-create-btn">
+            <span>＋</span> Schedule Interview
+        </a>
+    </div>
+
+
+    <!-- OVERVIEW CARDS -->
+    <div class="interviews-stats">
+
+        <div class="interview-stat-card stat-total">
+            <div class="interview-stat-top">
+                <span class="interview-stat-label">TOTAL INTERVIEWS</span>
+                <span class="interview-stat-icon">◷</span>
+            </div>
+
+            <div class="interview-stat-number">{{ interviews|length }}</div>
+            <div class="interview-stat-caption">All recorded interviews</div>
+            <div class="interview-stat-decoration">✦</div>
+        </div>
+
+        <div class="interview-stat-card stat-scheduled">
+            <div class="interview-stat-top">
+                <span class="interview-stat-label">SCHEDULED</span>
+                <span class="interview-stat-icon">◉</span>
+            </div>
+
+            <div class="interview-stat-number">
+                {{ interviews|selectattr('status', 'equalto', 'Scheduled')|list|length }}
+            </div>
+            <div class="interview-stat-caption">Upcoming conversations</div>
+            <div class="interview-stat-decoration">✧</div>
+        </div>
+
+        <div class="interview-stat-card stat-completed">
+            <div class="interview-stat-top">
+                <span class="interview-stat-label">COMPLETED</span>
+                <span class="interview-stat-icon">✓</span>
+            </div>
+
+            <div class="interview-stat-number">
+                {{ interviews|selectattr('status', 'equalto', 'Completed')|list|length }}
+            </div>
+            <div class="interview-stat-caption">Conversations completed</div>
+            <div class="interview-stat-decoration">✦</div>
+        </div>
+
+        <div class="interview-stat-card stat-cancelled">
+            <div class="interview-stat-top">
+                <span class="interview-stat-label">CANCELLED</span>
+                <span class="interview-stat-icon">×</span>
+            </div>
+
+            <div class="interview-stat-number">
+                {{ interviews|selectattr('status', 'equalto', 'Cancelled')|list|length }}
+            </div>
+            <div class="interview-stat-caption">Cancelled interviews</div>
+            <div class="interview-stat-decoration">✧</div>
+        </div>
+
+    </div>
+
+
+    <!-- INTERVIEW DIRECTORY -->
+    <div class="panel interviews-panel">
+
+        <div class="interviews-panel-heading">
+            <div>
+                <span class="interviews-section-kicker">
+                    SCHEDULE & PROGRESS
+                </span>
+
+                <h3>Interview Directory</h3>
+
+                <p>
+                    Keep every candidate conversation organised in one place.
+                </p>
+            </div>
+
+            <div class="interviews-record-count">
+                <span class="record-count-dot"></span>
+                {{ interviews|length }} RECORDS
+            </div>
+        </div>
+
+
+        {% if interviews %}
+
+        <div class="interviews-table-container">
+            <div class="table-wrap">
+                <table class="interviews-table">
+
+                    <thead>
+                        <tr>
+                            <th>Candidate</th>
+                            <th>Position</th>
+                            <th>Round</th>
+                            <th>Interviewer</th>
+                            <th>Date</th>
+                            <th>Time</th>
+                            <th>Mode</th>
+                            <th>Feedback</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for i in interviews %}
+
+                        <tr>
+                            <td>
+                                <div class="interview-candidate">
+                                    <div class="interview-avatar">
+                                        {{ i.full_name[:1]|upper }}
+                                    </div>
+
+                                    <strong>{{ i.full_name }}</strong>
+                                </div>
+                            </td>
+
+                            <td>
+                                <span class="interview-position">
+                                    {{ i.title }}
+                                </span>
+                            </td>
+
+                            <td>
+                                <span class="interview-round">
+                                    {{ i.interview_round or "—" }}
+                                </span>
+                            </td>
+
+                            <td>
+                                <span class="interview-interviewer">
+                                    {{ i.interviewer_name or "—" }}
+                                </span>
+                            </td>
+
+                            <td>
+                                <span class="interview-date">
+                                    <span>▦</span>
+                                    {{ i.interview_date }}
+                                </span>
+                            </td>
+
+                            <td>
+                                <span class="interview-time">
+                                    {{ i.interview_time }}
+                                </span>
+                            </td>
+
+                            <td>
+                                {% if i.mode == 'Online' %}
+                                    <span class="interview-mode online-mode">
+                                        <span>◉</span> Online
+                                    </span>
+                                {% else %}
+                                    <span class="interview-mode offline-mode">
+                                        <span>⌖</span> Offline
+                                    </span>
+                                {% endif %}
+                            </td>
+
+                            <td>
+                                <span class="interview-feedback"
+                                      title="{{ i.feedback or 'No feedback yet' }}">
+                                    {{ i.feedback or "—" }}
+                                </span>
+                            </td>
+
+                            <td>
+                                {% set status_class = {
+                                    'Scheduled': 'interview-scheduled',
+                                    'Completed': 'interview-completed',
+                                    'Cancelled': 'interview-cancelled'
+                                } %}
+
+                                <span class="interview-status {{ status_class.get(i.status, 'interview-scheduled') }}">
+                                    <span class="interview-status-dot"></span>
+                                    {{ i.status }}
+                                </span>
+                            </td>
+
+                            <td>
+                                <div class="interview-actions">
+
+                                    <a
+                                        href="{{ url_for('edit_interview', interview_id=i.id) }}"
+                                        class="interview-edit-btn"
+                                    >
+                                        ✎ Edit
+                                    </a>
+
+                                    <form
+                                        method="post"
+                                        action="{{ url_for('update_interview_status', interview_id=i.id) }}"
+                                        class="interview-update-form"
+                                    >
+                                        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">    
+
+                                        <select name="status" required>
+                                            {% for s in ['Scheduled', 'Completed', 'Cancelled'] %}
+                                                <option value="{{ s }}" {% if i.status == s %}selected{% endif %}>
+                                                    {{ s }}
+                                                </option>
+                                            {% endfor %}
+                                        </select>
+
+                                        <button type="submit" class="interview-update-btn">
+                                            Update
+                                        </button>
+                                    </form>
+
+                                </div>
+                            </td>
+
+                        </tr>
+
+                        {% endfor %}
+                    </tbody>
+
+                </table>
+            </div>
+        </div>
+
+        {% else %}
+
+        <!-- EMPTY STATE -->
+        <div class="interviews-empty">
+
+            <div class="interviews-empty-visual">
+                <div class="empty-orbit empty-orbit-one"></div>
+                <div class="empty-orbit empty-orbit-two"></div>
+                <div class="empty-calendar-icon">
+                    ◷
+                </div>
+                <span class="empty-sparkle empty-sparkle-one">✦</span>
+                <span class="empty-sparkle empty-sparkle-two">✧</span>
+            </div>
+
+            <span class="interviews-empty-eyebrow">
+                YOUR NEXT CONVERSATION AWAITS
+            </span>
+
+            <h3>Your interview calendar starts here.</h3>
+
+            <p>
+                No interviews have been scheduled yet.
+                Select an existing application and arrange your first
+                candidate interview.
+            </p>
+
+            <a href="{{ url_for('add_interview') }}" class="interviews-create-btn empty-create-btn">
+                ＋ Schedule First Interview
+            </a>
+
+        </div>
+
+        {% endif %}
+
+    </div>
+
+    <div class="interviews-bottom-note">
+        <span>✦</span>
+        Every great team starts with the right conversation.
+    </div>
+
+</div>
+
+{% endblock %}
